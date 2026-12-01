@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react";
-export default function strategy() {
-  type objet = {
-    id: number;
-    name: string;
-    description: string;
-    image: string;
-    quantity: number;
-  };
+import { Link } from "react-router";
+type objet = {
+  id: number;
+  name: string;
+  description: string;
+  image: string;
+  quantity: number;
+};
+export default function Homepage() {
   const [logs, setLogs] = useState<objet[]>([]);
   useEffect(() => {
     async function fetchData() {
@@ -21,10 +22,15 @@ export default function strategy() {
       {logs.map((objet) => {
         return (
           <>
-            <p key={objet.id}>
-              {objet.name} {objet.image}
-            </p>
-            <img src={objet.image} alt="" />
+            <div key={objet.id}>
+              <Link to={`/logs/${objet.id}`}>
+                <p>
+                  {objet.name} {objet.image} {objet.description}
+                  {objet.quantity}
+                </p>
+                <img src={objet.image} alt="" />
+              </Link>
+            </div>
           </>
         );
       })}
